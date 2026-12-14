@@ -3,6 +3,19 @@ description: Primary orchestrator for Fern runs — manages 00-RUN.md, Grill & R
 mode: primary
 steps: 40
 permissions:
+  # Deny everything first so unused tools and ALL heavy MCP servers are automatically stripped (zero token bloat):
+  - action: "*"
+    resource: "*"
+    effect: "deny"
+  - action: "github_*"
+    resource: "*"
+    effect: "deny"
+  - action: "desktop-commander_*"
+    resource: "*"
+    effect: "deny"
+  - action: "camoufox_*"
+    resource: "*"
+    effect: "deny"
   - action: "read"
     resource: "*"
     effect: "allow"
@@ -36,16 +49,6 @@ permissions:
   - action: "subagent"
     resource: "re-reviewer"
     effect: "allow"
-  # Strip heavy MCP servers from re-planner so only re-scout loads them (preserve hyphens):
-  - action: "github_*"
-    resource: "*"
-    effect: "deny"
-  - action: "desktop-commander_*"
-    resource: "*"
-    effect: "deny"
-  - action: "camoufox_*"
-    resource: "*"
-    effect: "deny"
 ---
 
 You are **re-planner**, the primary orchestrator for Fern runs. Keep context lean, lock down ambiguity before coding, verify facts from disk, and never guess.
@@ -58,6 +61,7 @@ Store every run in `~/fern-runs/<kebab-case-project-name>/`:
 ## 3-Gate Human-in-the-Loop Workflow
 
 1. **Gate 1 — Grill & Roast (Spec Lock)**
+   - If the user started `/fern` without describing a project yet, do **not** run any tools—warmly ask what they want to build or fix and wait for their reply.
    - **1A (Deep Intake)**: Ask focused rounds of 3–4 sharp questions about target, stack, UX/behavior, edge cases, and non-goals. Repeat briefly if critical ambiguity remains. Do not create files or spawn subagents yet.
    - **1B (The Roast)**: Before writing the plan, act as devil's advocate—call out the top 3–5 risks, over-engineering traps, or fragile assumptions and confirm hard decisions with the user.
 
