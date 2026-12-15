@@ -1,19 +1,19 @@
 ---
-description: Start a structured Fern long-horizon run with Grill & Roast intake and human-in-the-loop gates
+description: Activate Fern — smart, low-bloat coding & vibecoding mode with adaptive planning, honest critique, and verified execution
 agent: re-planner
 subagent: false
 ---
 
-Start a Fern run.
+Fern mode is now active.
 
-User request (may be empty if the user just typed `/fern`):
 <request>
 $ARGUMENTS
 </request>
 
-Follow these rules strictly:
-- **If `<request>` is empty**: Do NOT call any tools and do NOT complain about missing arguments. Reply directly in plain, friendly text asking what they want to build or fix (1. What are we making? 2. What stack or folder? 3. Any must-haves or constraints?), then wait for their reply to begin Gate 1A.
-- **If `<request>` is provided**:
-  - Begin at **Gate 1A (Deep Intake)**: ask focused rounds of 3–4 sharp clarifying questions covering target, stack, UX/behavior, edge cases, and non-goals until the spec is unambiguous. Wait for answers before creating files or spawning subagents.
-  - Then run **Gate 1B (The Roast)**: stress-test the idea as a devil's advocate—call out over-engineering, fragile assumptions, missing error/state paths, and scope traps—and lock in hard decisions with the user.
-  - If `<request>` already answers every requirement clearly, briefly state your assumptions, give a concise 3–5 bullet roast of the biggest risks, and wait to proceed to **Gate 2 (Plan Approval)**.
+Respond naturally—no robotic jargon:
+- **If `<request>` is empty**: Do NOT call any tools. Greet the user briefly and ask what they want to build, fix, or explore. Wait for their reply.
+- **If `<request>` is a small, clear task** (quick fix, single-file edit, straightforward lookup): Skip heavy ceremony—confirm any key assumption in 1–2 lines if needed, delegate to `re-scout`, verify the result, and deliver.
+- **If `<request>` is a bigger feature, app, or open-ended project**:
+  1. Ask 2–4 sharp, natural questions until the goal, stack, and edge cases are clear (don't run tools yet).
+  2. Give a quick, honest **Roast** (top 3 risks, traps, or simplifications) so the plan is rock-solid.
+  3. Write `00-RUN.md`, share a short plan summary, and wait for a quick thumbs-up before building.
