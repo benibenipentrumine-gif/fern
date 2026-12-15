@@ -3,6 +3,7 @@
 interface WorkspaceState {
   mutationEpoch: number;
   failedFingerprints: Set<string>;
+  readCounts: Map<string, number>;
   consecutiveFailures: number;
   gate3Armed: boolean;
 }
@@ -158,6 +159,7 @@ export default {
         state = {
           mutationEpoch: 0,
           failedFingerprints: new Set<string>(),
+          readCounts: new Map<string, number>(),
           consecutiveFailures: 0,
           gate3Armed: false,
         };
@@ -169,6 +171,7 @@ export default {
     function resetState(state: WorkspaceState): void {
       state.mutationEpoch += 1;
       state.failedFingerprints.clear();
+      state.readCounts.clear();
       state.consecutiveFailures = 0;
       state.gate3Armed = false;
     }
@@ -195,6 +198,15 @@ export default {
             throw new FernGuardError(
               `Fern Guard blocked a duplicate failed "${tool}" call (no file edits since last failure). Check ## Dead Ends in 00-RUN.md and try a different approach.`
             );
+          }
+
+          if (tool === "read" && !isLedgerOrQuestion(tool, args)) {
+            const count = state.readCounts.get(fp) ?? 0;
+            if (count >= 2) {
+              throw new FernGuardError(
+                `Fern Guard blocked a redundant re-read of "${getTargetPath(args) || "file"}" (already read twice with no file edits since). Use the content already in context and produce your answer.`
+              );
+            }
           }
         } catch (err) {
           if (err instanceof FernGuardError) throw err;
@@ -224,9 +236,15 @@ export default {
             return;
           }
 
+          if (tool === "read" && status === "completed" && !isLedgerOrQuestion(tool, args)) {
+            const fp = `${state.mutationEpoch}:${makeFingerprint(tool, args)}`;
+            state.readCounts.set(fp, (state.readCounts.get(fp) ?? 0) + 1);
+          }
+
           if (MUTATING_FILE_TOOLS.has(tool) && status === "completed") {
             state.mutationEpoch += 1;
             state.failedFingerprints.clear();
+            state.readCounts.clear();
           }
 
           if (!READ_ONLY_TOOLS.has(tool)) {
@@ -273,6 +291,7 @@ export default {
     return () => {
       for (const state of workspaces.values()) {
         state.failedFingerprints.clear();
+        state.readCounts.clear();
       }
       workspaces.clear();
     };
