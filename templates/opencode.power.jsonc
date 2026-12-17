@@ -1,0 +1,70 @@
+// Fern OpenCode V2 (power profile) — for OpenCode Go / paid providers / heavy multi-MCP
+// Strict OpenCode V2 (>= 2.4.3) schema: cache-safe, Three-Lane MCP isolated
+{
+  "$schema": "https://opencode.ai/config.json",
+  "default_agent": "fern",
+  "model": "opencode/deepseek-v4.1-flash-free",
+  "tool_output": {
+    "max_lines": 400,
+    "max_bytes": 16384
+  },
+  "compaction": {
+    "auto": true,
+    "background": true,
+    "keep": {
+      "tokens": 16000
+    },
+    "buffer": "20%"
+  },
+  "mcp": {
+    "timeout": {
+      "startup": 15000,
+      "catalog": 15000,
+      "execution": 60000
+    },
+    "servers": {}
+  },
+  "agents": {
+    "title": {
+      "model": "google/gemini-3.5-flash-lite"
+    },
+    "explore": {
+      "model": "google/gemini-3.5-flash-lite",
+      "steps": 10,
+      "permissions": [
+        {
+          "action": "opencode_worktree_*",
+          "resource": "*",
+          "effect": "deny"
+        }
+      ]
+    }
+  },
+  "providers": {
+    "openrouter": {
+      "options": {
+        "headerTimeout": 45000,
+        "chunkTimeout": 90000
+      }
+    }
+  },
+  "experimental": {
+    "todo": false,
+    "subagent_depth": 1,
+    "location_idle_timeout": "2 hours"
+  },
+  "plugins": [
+    [
+      "./plugins/fern-core",
+      {
+        "mcpRosterSync": true,
+        "compactionToolStrip": true,
+        "rateLimitGuard": true,
+        "maxRetries": 3,
+        "geminiMinRetryDelayMs": 12500,
+        "vibeLoop": true,
+        "defaultMaxTurns": 10
+      }
+    ]
+  ]
+}

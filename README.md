@@ -2,50 +2,57 @@
   <img src="assets/fern-logo.png" alt="Fern" width="220" />
 </p>
 
-# Fern
+# Fern V2
 
-A lightweight, zero-dependency OpenCode V2 harness that makes smaller and free models (DeepSeek, local Qwen, etc.) perform like senior engineers on vibecoding, software, and reverse-engineering tasks—without context rot, MCP schema bloat, lazy stubs, or infinite retry loops.
+An ultra-lean, cache-safe OpenCode V2 (`>= 2.4.3`) autonomous vibe-coding harness engineered to survive strict free-tier API limits while seamlessly supporting 1 to 20+ user-installed MCP servers.
 
 ## Install
 
-**One-liner (remote):**
-
+**One-liner:**
 ```bash
 curl -fsSL https://raw.githubusercontent.com/benibenipentrumine-gif/fern/main/install.sh | bash
 ```
 
 **Local clone:**
-
 ```bash
 git clone https://github.com/benibenipentrumine-gif/fern.git && cd fern && ./install.sh
 ```
 
-## What Gets Installed
+*(Optional Lane 1 shell compression: install [RTK](https://github.com/rtk-ai/rtk) and run `FERN_INIT_RTK=1 ./install.sh` or `rtk init -g --opencode`.)*
+
+## Architecture
 
 | Component | Purpose |
 | --- | --- |
-| `commands/fern.md`, `commands/roast.md` | `/fern` (Grill & Roast + 3-Gate run) and `/roast` (standalone devil's advocate critic) |
-| `agents/re-planner.md` | Primary orchestrator enforcing `00-RUN.md`, Grill & Roast gates, git checkpoints, and MCP diet |
-| `agents/re-scout.md` | Scoped execution worker running shell, edits, git, and MCP tools, saving evidence to `artifacts/` |
-| `agents/re-verifier.md`, `agents/re-reviewer.md` | Strict read-only evidence auditor (`00-RUN.md` vs `artifacts/`) and diff/idea critic |
-| `skills/*.md` | 4 tiny on-demand micro-skills (`debug-loop`, `vibecode-ui`, `git-safety`, `test-first`) |
-| `plugins/fern-guard/index.ts` | Zero-dep V2 plugin: loop blocker, Gate 3 halt, anti-stub guard, destructive-shell guard, compaction safeguard |
-
-All runs live in `~/fern-runs/<project-name>/` (`00-RUN.md` + `artifacts/`).
+| `agents/fern.md` | Primary coding agent — zero MCP schema bloat, cache-safe, restores V1 safety rules last |
+| `agents/mcp-worker.md` | Isolated Code Mode subagent (`steps: 8`) with full MCP access & strict read-only local boundary |
+| `agents/re-reviewer.md` | Strict read-only devil's advocate (`/roast`) & diff reviewer |
+| `plugins/fern-core/index.ts` | Native `@opencode/plugin` V2 plugin: static MCP roster sync, compaction tool-strip, free-tier retry guard + Gemini 12.5s pacing, and opt-in bounded `/vibe` loop |
+| `commands/` | `/fern`, `/vibe`, `/vibe-stop`, `/verify`, `/handoff`, `/roast` |
+| `skills/*/SKILL.md` | 5 lazy-loaded micro-skills (`debug-loop`, `vibecode-ui`, `git-safety`, `test-first`, `mcp2cli-overflow`) |
+| `templates/opencode.*.jsonc` | Strict V2 config profiles: `free` (default), `ultra-tight` (Groq/Ollama 32K), `power` (OpenCode Go) |
 
 ## Usage
 
 ```text
-/fern Build a local habit tracker web app with SQLite and keyboard shortcuts
-/roast My idea to build a multi-tenant auth layer from scratch in a weekend
+/fern                                          # Natural interactive activation
+/vibe Build a habit tracker --verify "npm test" --max-turns 6 --safe
+/vibe-stop                                     # Cleanly deactivate autonomous loop
+/verify npm test                               # Zero-token local verification before waking Fern
+/handoff                                       # <400-token cache-safe summary for /new
+/roast My architecture plan                    # Devil's advocate stress test
 ```
 
-`re-planner` grills your requirements (Gate 1A), roasts weak assumptions (Gate 1B), writes `00-RUN.md` and waits for approval (Gate 2), delegates scoped tasks + git checkpoints to `re-scout`, pauses on 3 dead ends (Gate 3), and verifies + reviews before handoff.
+## CLI & Profiles
+
+```bash
+npm run doctor                                 # Pre-flight V2 environment & config check
+npm run profile -- free                        # Generate V2 opencode.jsonc (free | ultra-tight | power)
+npm run profile -- free --direct-mcp my-docs   # Opt-in 1 small direct MCP (preserves hyphens!)
+```
 
 ## Uninstall
 
 ```bash
 ./uninstall.sh
 ```
-
-Removes only Fern's files and `plugins/fern-guard/`. Your `opencode.json(c)` and `~/fern-runs/` logs are never touched.

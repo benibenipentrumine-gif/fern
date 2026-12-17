@@ -1,0 +1,17 @@
+{
+  "name": "fern-opencode",
+  "version": "2.0.0",
+  "description": "Zero-bloat OpenCode V2 autonomous vibe-coding harness with Three-Lane MCP isolation and free-tier rate-limit resilience",
+  "type": "module",
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "test": "node --test tests/*.test.ts",
+    "doctor": "node scripts/fern-cli.ts doctor",
+    "profile": "node scripts/fern-cli.ts profile"
+  },
+  "devDependencies": {
+    "@opencode/plugin": "2.5.1",
+    "@types/node": "^22.0.0",
+    "typescript": "^5.8.0"
+  }
+}
